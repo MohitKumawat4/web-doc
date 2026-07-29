@@ -3,7 +3,7 @@ import mongoose, { Schema, Types, Document as Dt } from "mongoose";
 export interface Document extends Dt {
   title: string;
   owner: Types.ObjectId;
-  content: string;
+  content: Record<string, any>;
   collaborators: {
     user: Types.ObjectId;
     role: "viewer" | "editor";
@@ -16,8 +16,8 @@ const DocummentSchema: Schema<Document> = new Schema(
   {
     title: {
       type: String,
-      required: true,
       trim: true,
+      default: "untitled",
     },
 
     owner: {
@@ -28,8 +28,17 @@ const DocummentSchema: Schema<Document> = new Schema(
     },
 
     content: {
-      type: String,
-      default: "",
+      type: Schema.Types.Mixed,
+      default: {
+        root: {
+          children: [],
+          direction: null,
+          format: "",
+          indent: 0,
+          type: "root",
+          version: 1,
+        },
+      },
     },
 
     collaborators: [
