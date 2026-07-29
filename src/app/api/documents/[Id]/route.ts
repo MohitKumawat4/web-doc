@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 
 export async function GET(
   request: Request,
-  { params }: { params: Promise<{ id: string }> },
+  { params }: { params: Promise<{ Id: string }> },
 ): Promise<Response> {
   try {
     await dbconnect();
@@ -18,7 +18,7 @@ export async function GET(
 
     const resolvedParams = await params;
 
-    const documentId = resolvedParams?.id;
+    const documentId = resolvedParams?.Id;
 
     if (!session || !user) {
       return Response.json(

@@ -22,7 +22,7 @@ const DocummentSchema: Schema<Document> = new Schema(
 
     owner: {
       type: Schema.Types.ObjectId,
-      ref: "User",
+      ref: "user",
       required: true,
       index: true,
     },
@@ -45,7 +45,7 @@ const DocummentSchema: Schema<Document> = new Schema(
       {
         user: {
           type: Schema.Types.ObjectId,
-          ref: "User",
+          ref: "user",
         },
 
         role: {

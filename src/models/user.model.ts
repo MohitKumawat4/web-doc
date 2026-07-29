@@ -1,50 +1,29 @@
-// import mongoose, { Schema, Document } from "mongoose";
+import mongoose, { Schema, Document as Dt } from "mongoose";
 
-// export interface User extends Document {
-//   username: string;
-//   email: string;
-//   profilePic: {
-//     url: string;
-//     publicId: string;
-//   };
-//   password: string;
-// }
+export interface User extends Dt {
+  name: string;
+  email: string;
+  emailVerified: boolean;
+  image?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
 
-// const UserSchema: Schema<User> = new Schema(
-//   {
-//     username: {
-//       type: String,
-//       required: true,
-//       unique: true,
-//       trim: true,
-//       lowercase: true,
-//     },
-//     email: {
-//       type: String,
-//       required: true,
-//       unique: true,
-//       trim: true,
-//       lowercase: true,
-//     },
-//     password: {
-//       type: String,
-//       required: true,
-//     },
+const UserSchema: Schema<User> = new Schema(
+  {
+    name: { type: String },
+    email: { type: String },
+    emailVerified: { type: Boolean },
+    image: { type: String },
+  },
+  {
+    timestamps: true,
+    strict: false, // better-auth / its plugins may add fields we don't track here
+  },
+);
 
-//     profilePic: {
-//       url: {
-//         type: String,
-//       },
-//       publicId: {
-//         type: String,
-//       },
-//     },
-//   },
-//   {
-//     timestamps: true,
-//   },
-// );
+const UserModel =
+  (mongoose.models.User as mongoose.Model<User>) ||
+  mongoose.model<User>("User", UserSchema, "user");
 
-// const UserModel = (mongoose.models.Users as mongoose.Model<User>) || mongoose.model("User",UserSchema)
-
-// export default UserModel
+export default UserModel;
