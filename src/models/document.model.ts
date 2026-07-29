@@ -2,10 +2,10 @@ import mongoose, { Schema, Types, Document as Dt } from "mongoose";
 
 export interface Document extends Dt {
   title: string;
-  owner: Types.ObjectId;
+  owner: string;
   content: Record<string, any>;
   collaborators: {
-    user: Types.ObjectId;
+    user: string;
     role: "viewer" | "editor";
   }[];
 
@@ -21,8 +21,8 @@ const DocummentSchema: Schema<Document> = new Schema(
     },
 
     owner: {
-      type: Schema.Types.ObjectId,
-      ref: "user",
+      type: String,
+      ref: "User",
       required: true,
       index: true,
     },
@@ -44,8 +44,8 @@ const DocummentSchema: Schema<Document> = new Schema(
     collaborators: [
       {
         user: {
-          type: Schema.Types.ObjectId,
-          ref: "user",
+          type: String,
+          ref: "User",
         },
 
         role: {
