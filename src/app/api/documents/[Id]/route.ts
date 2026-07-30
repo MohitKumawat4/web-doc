@@ -16,9 +16,7 @@ export async function GET(
 
     const user = session?.user;
 
-    const resolvedParams = await params;
-
-    const documentId = resolvedParams?.Id;
+    const { Id: documentId } = await params;
 
     if (!session || !user) {
       return Response.json(
@@ -32,7 +30,7 @@ export async function GET(
       );
     }
 
-    const document = await DocumentModel.findById({ documentId });
+    const document = await DocumentModel.findById(documentId);
 
     if (!document) {
       return Response.json(

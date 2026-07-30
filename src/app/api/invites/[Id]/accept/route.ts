@@ -29,8 +29,7 @@ export async function POST(
       );
     }
 
-    const resolvedParams = await params;
-    const invitationId = resolvedParams?.Id;
+    const { Id: invitationId } = await params;
 
     const invitation = await InvitationModel.findById(invitationId);
 
@@ -85,7 +84,7 @@ export async function POST(
     }
 
     const alreadyCollaborator = document.collaborators.some(
-      (collaborator : any) => collaborator.user.toString() === user.id,
+      (collaborator) => collaborator.user.toString() === user.id,
     );
 
     if (!alreadyCollaborator) {

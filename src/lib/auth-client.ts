@@ -1,4 +1,3 @@
-// lib/auth-client.ts
 import { createAuthClient } from "better-auth/react"; // agar React use kar rahe ho
 
 export const authClient = createAuthClient({

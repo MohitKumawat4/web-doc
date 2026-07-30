@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import UserModel from "@/lib/dbconnect"
+
 
 type ConnectionObject = {
      isConnected?:number

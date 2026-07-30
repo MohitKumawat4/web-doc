@@ -3,7 +3,7 @@ import DocumentModel from "@/models/document.model";
 import InvitationModel from "@/models/invite.model";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
-import mongoose from "mongoose";
+import UserModel from "@/models/user.model";
 
 export async function POST(
   request: Request,
@@ -30,12 +30,9 @@ export async function POST(
       );
     }
 
-    const resolvedParams = await params;
-    const documentId = resolvedParams?.Id;
+    const { Id: documentId } = await params;
 
-    const body = await request.json().catch(() => null);
-    const email = body?.email?.trim().toLowerCase();
-    const role = body?.role === "editor" ? "editor" : "viewer";
+    const { email, role } = await request.json()
 
     if (!email) {
       return Response.json(
@@ -75,15 +72,7 @@ export async function POST(
       );
     }
 
-
-    const db = mongoose.connection.db;
-
-    if (!db) {
-      throw new Error("Database connection not available");
-    }
-
-    const receiver = await db.collection("user").findOne({ email });
-
+    const receiver = await UserModel.findOne({ email });
     if (!receiver) {
       return Response.json(
         {

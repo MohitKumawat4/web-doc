@@ -2,8 +2,8 @@ import mongoose, { Document as Dt, Schema, Types } from "mongoose";
 
 export interface Invitation extends Dt {
   document: Types.ObjectId;
-  sender: string;
-  receiver: string;
+  sender: Types.ObjectId;
+  receiver: Types.ObjectId;
 
   role: "viewer" | "editor";
 
@@ -18,15 +18,14 @@ const InvitationSchema = new Schema<Invitation>(
       required: true,
       index: true,
     },
-
     sender: {
-      type: String,
+      type: Schema.Types.ObjectId,
       ref: "User",
       required: true,
     },
 
     receiver: {
-      type: String,
+      type: Schema.Types.ObjectId,
       ref: "User",
       required: true,
     },

@@ -28,9 +28,7 @@ export async function POST(
       );
     }
 
-    // folder is "[Id]" -> resolved param key is "Id"
-    const resolvedParams = await params;
-    const invitationId = resolvedParams?.Id;
+    const { Id: invitationId } = await params;
 
     const invitation = await InvitationModel.findById(invitationId);
 

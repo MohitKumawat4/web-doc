@@ -2,7 +2,6 @@ import { dbconnect } from "@/lib/dbconnect";
 import InvitationModel from "@/models/invite.model";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
-import mongoose from "mongoose";
 
 export async function GET(request: Request): Promise<Response> {
   try {
@@ -56,7 +55,7 @@ export async function GET(request: Request): Promise<Response> {
       );
     }
 
-   
+
     return Response.json(
       {
         success: true,
