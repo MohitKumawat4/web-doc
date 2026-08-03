@@ -10,12 +10,12 @@ import Logo from "../Logo";
 import CommentSidebar from "./CommentSidebar";
 import InviteUsers from "./InviteUsers";
 
-export default function DocumentHeader({ documentId, initialTitle }: { documentId: string, initialTitle: string }) {
+export default function DocumentHeader({ documentId, initialTitle, isOwner }: { documentId: string, initialTitle: string, isOwner: boolean }) {
   const { data: session } = authClient.useSession();
   const [title, setTitle] = useState(initialTitle);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-  const [isCommentsOpen, setIsCommentsOpen] = useState(false);
+  const [isCommentsOpen, setIsCommentsOpen] = useState(false); ``
   const [isInviteOpen, setIsInviteOpen] = useState(false);
 
 
@@ -91,7 +91,7 @@ export default function DocumentHeader({ documentId, initialTitle }: { documentI
 
         {/* Right */}
         <div className="flex items-center gap-3 shrink-0">
-          {<button
+          {isOwner && <button
             onClick={() => setIsInviteOpen(true)}
             className="hidden sm:flex items-center gap-2 rounded-lg bg-indigo-600/10 px-3 py-1.5 text-sm font-medium text-indigo-400 hover:bg-indigo-600/20 transition-colors border border-indigo-500/20"
           >

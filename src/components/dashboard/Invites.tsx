@@ -101,7 +101,7 @@ export default function Invites() {
             {invites.length}
           </span>
         </div>
-        <div className="max-h-[320px] overflow-y-auto p-1">
+        <div className="max-h-80 overflow-y-auto p-1">
           {loading ? (
             <div className="flex items-center justify-center p-6">
               <Loader2 className="h-5 w-5 animate-spin text-zinc-500" />

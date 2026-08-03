@@ -70,7 +70,7 @@ export default function Collaborators({ documentId, refreshKey }: CollaboratorsP
         setRemovingId(userId);
         try {
             await axios.delete(`/api/documents/${documentId}/collaborators`, {
-                data: { userId },   // axios DELETE mein body 'data' key se jaata hai
+                data: { userId },
             });
             setCollaborators((prev) => prev.filter((c) => c.user._id !== userId));
             toast.add({ type: "success", description: "Collaborator removed" });

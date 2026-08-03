@@ -29,9 +29,11 @@ import axios from "axios";
 interface editorProps {
   documentId: string,
   initialContent: string | "";
+  isReadOnly: boolean;
+  onThreadCreated: () => void;
 }
 
-export default function Editor({ documentId, initialContent }: editorProps) {
+export default function Editor({ documentId, initialContent, isReadOnly, onThreadCreated }: editorProps) {
 
   const [content, setContent] = useState<any>(null);
   const [debouncedContent] = useDebounce(content, 10000);
@@ -63,6 +65,7 @@ export default function Editor({ documentId, initialContent }: editorProps) {
       throw error;
     },
     editorState: getValidEditorState(initialContent),
+    editable: !isReadOnly,
     nodes: [
       HeadingNode, QuoteNode, ListItemNode, ListNode, LinkNode, AutoLinkNode,
       CodeNode, CodeHighlightNode,
