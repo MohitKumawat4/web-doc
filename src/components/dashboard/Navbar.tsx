@@ -35,11 +35,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/8 bg-zinc-950/80 backdrop-blur-2xl supports-backdrop-filter:bg-zinc-950/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-8">
-        {/* Logo */}
-
         <Logo />
 
-        {/* User Info & Actions */}
         <div className="flex items-center gap-4">
           <Invites />
 

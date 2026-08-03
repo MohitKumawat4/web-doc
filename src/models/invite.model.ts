@@ -47,7 +47,6 @@ const InvitationSchema = new Schema<Invitation>(
   },
 );
 
-// Prevent duplicate pending invitations
 InvitationSchema.index(
   {
     document: 1,
