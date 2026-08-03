@@ -6,6 +6,7 @@ import {
     RoomProvider,
     ClientSideSuspense,
 } from "@liveblocks/react/suspense";
+import { Loader } from "@/components/ui/loader";
 
 export function Room({ children, roomId }: { children: ReactNode; roomId: string }) {
     return (
@@ -30,7 +31,7 @@ export function Room({ children, roomId }: { children: ReactNode; roomId: string
             }}
         >
             <RoomProvider id={roomId}>
-                <ClientSideSuspense fallback={<div>Loading…</div>}>
+                <ClientSideSuspense fallback={<Loader />}>
                     {children}
                 </ClientSideSuspense>
             </RoomProvider>

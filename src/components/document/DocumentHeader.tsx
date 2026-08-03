@@ -48,7 +48,6 @@ export default function DocumentHeader({ documentId, initialTitle, isOwner }: { 
           <Logo />
         </div>
 
-        {/* Center */}
         <div className="flex items-center justify-center min-w-0 flex-1 px-4">
           {isEditing ? (
             <div className="flex items-center">
@@ -78,7 +77,6 @@ export default function DocumentHeader({ documentId, initialTitle, isOwner }: { 
           )}
         </div>
 
-        {/* Right */}
         <div className="flex items-center gap-3 shrink-0">
           {isOwner && <button
             onClick={() => setIsInviteOpen(true)}

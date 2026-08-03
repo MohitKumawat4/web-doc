@@ -6,7 +6,7 @@ import axios from "axios";
 import Editor from "@/components/editor/Editor";
 import DocumentHeader from "@/components/document/DocumentHeader";
 import { authClient } from "@/lib/auth-client";
-import { Loader } from "lucide-react";
+import { Loader } from "@/components/ui/loader";
 import { Room } from "@/app/Room";
 
 interface Collaborator {
@@ -44,9 +44,7 @@ export default function DocumentPage() {
 
     if (!document || !session?.user) {
         return (
-            <div className="flex justify-center items-center h-dvh overflow-hidden">
-                <Loader size={32} className="animate-spin" />
-            </div>
+            <Loader />
         );
     }
     const ownerId =

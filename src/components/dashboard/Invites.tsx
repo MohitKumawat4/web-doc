@@ -52,7 +52,6 @@ export default function Invites() {
     }
   }, [isOpen]);
 
-  // Initial fetch
   useEffect(() => {
     fetchInvites();
   }, []);
@@ -66,7 +65,6 @@ export default function Invites() {
           type: "success",
           description: `Invitation ${action}ed successfully.`,
         });
-        // Remove from list
         setInvites((prev) => prev.filter((inv) => inv._id !== inviteId));
       }
     } catch (error: any) {
