@@ -132,13 +132,45 @@ export default function DashboardPage() {
     return (
         <div className="flex flex-col min-h-screen bg-[#050508] selection:bg-indigo-500/30 relative overflow-hidden">
             {/* Background effects */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_0%,#000_20%,transparent_100%)] pointer-events-none" />
-            <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[40%] rounded-full bg-indigo-600/15 blur-[120px] pointer-events-none" />
-            <div className="absolute top-[10%] right-[-5%] w-[40%] h-[50%] rounded-full bg-violet-600/10 blur-[120px] pointer-events-none" />
-            <div className="absolute top-[20%] left-[40%] w-[30%] h-[30%] rounded-full bg-blue-600/10 blur-[120px] pointer-events-none" />
-            <div className="absolute inset-0 bg-[#050508] [mask-image:radial-gradient(circle_at_center,transparent_40%,black_150%)] pointer-events-none opacity-80" />
+            {/* Grid Pattern */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_0%,#000_20%,transparent_100%)] pointer-events-none" />
+            
+            {/* Animated Orbs */}
+            <motion.div 
+                animate={{ 
+                    scale: [1, 1.2, 1],
+                    opacity: [0.3, 0.6, 0.3],
+                    x: [0, 250, -100, 0],
+                    y: [0, 150, -150, 0]
+                }}
+                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                className="absolute top-[-10%] left-[-10%] w-[50%] h-[40%] rounded-full bg-indigo-600 blur-[100px] pointer-events-none" 
+            />
+            <motion.div 
+                animate={{ 
+                    scale: [1, 1.5, 1],
+                    opacity: [0.2, 0.5, 0.2],
+                    x: [0, -300, 150, 0],
+                    y: [0, 250, -100, 0]
+                }}
+                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+                className="absolute top-[10%] right-[-10%] w-[40%] h-[50%] rounded-full bg-violet-600 blur-[100px] pointer-events-none" 
+            />
+            <motion.div 
+                animate={{ 
+                    scale: [1, 1.3, 1],
+                    opacity: [0.2, 0.5, 0.2],
+                    x: [0, 350, -250, 0],
+                    y: [0, -250, 150, 0]
+                }}
+                transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+                className="absolute bottom-[-10%] left-[20%] w-[40%] h-[40%] rounded-full bg-blue-600 blur-[100px] pointer-events-none" 
+            />
 
-            <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pb-20 pt-10 sm:pt-16 relative z-10">
+            {/* Vignette effect */}
+            <div className="absolute inset-0 bg-[#050508] [mask-image:radial-gradient(circle_at_center,transparent_30%,black_150%)] pointer-events-none opacity-50" />
+
+            <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pb-20 pt-28 sm:pt-32 relative z-10">
                 
                 {/* Header Section */}
                 <motion.div 

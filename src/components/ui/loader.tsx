@@ -18,7 +18,7 @@ export function Loader({ text = "Loading..." }: { text?: string }) {
                     <motion.div
                         animate={{ rotate: 360 }}
                         transition={{ repeat: Infinity, duration: 3, ease: "linear" }}
-                        className="absolute inset-[-10px] rounded-full border-t-2 border-l-2 border-indigo-500/50 blur-[4px]"
+                        className="absolute -inset-2.5 rounded-full border-t-2 border-l-2 border-indigo-500/50 blur-[4px]"
                     />
                     <Loader2 className="w-12 h-12 text-indigo-400 animate-spin" />
                 </div>
@@ -28,7 +28,7 @@ export function Loader({ text = "Loading..." }: { text?: string }) {
                     transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
                     className="flex flex-col items-center gap-3 mt-2"
                 >
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-zinc-400 font-medium tracking-wide text-lg">
+                    <span className="text-transparent bg-clip-text bg-linear-to-r from-white to-zinc-400 font-medium tracking-wide text-lg">
                         {text}
                     </span>
                     <div className="flex gap-1.5">
