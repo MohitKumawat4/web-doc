@@ -2,6 +2,7 @@ import { dbconnect } from "@/lib/dbconnect";
 import DocumentModel from "@/models/document.model";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import '@/models/user.model'
 
 export async function GET(request: Request): Promise<Response> {
   try {
@@ -25,21 +26,19 @@ export async function GET(request: Request): Promise<Response> {
       );
     }
 
+    console.log("----------------------------------------------", user?.id)
+
     const documents = await DocumentModel.find({
-      $or : [
-        {
-          owner: user?.id
-        },
-        {
-          "collaborators.user" : user?.id
-        }
-       
-      ]
+      $or: [
+        { owner: user?.id },
+        { "collaborators.user": user?.id },
+      ],
     })
       .select("-content")
-      .sort({
-        updatedAt: -1,
-      });
+      .populate("owner", "name image")
+      .populate("collaborators.user", "name image")   // ✅ lowercase "user"
+      .sort({ updatedAt: -1 });
+
 
     if (documents.length === 0) {
       return Response.json(

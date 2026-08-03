@@ -19,28 +19,115 @@ import { TableNode, TableCellNode, TableRowNode } from "@lexical/table";
 import { TablePlugin } from "@lexical/react/LexicalTablePlugin";
 import { MarkdownShortcutPlugin } from "@lexical/react/LexicalMarkdownShortcutPlugin";
 import { TRANSFORMERS } from "@lexical/markdown";
-const initialConfig = {
-  namespace: "LiveDocs",
-  theme: editorTheme,
-  onError(error: Error) {
-    throw error;
-  },
-  nodes: [
-    HeadingNode, QuoteNode, ListItemNode, ListNode, LinkNode, AutoLinkNode,
-    CodeNode, CodeHighlightNode,
-    TableNode, TableCellNode, TableRowNode
-  ]
-};
+import { MarkNode } from "@lexical/mark";
+import { EditorState } from "lexical";
+import { useEffect, useRef, useState } from "react";
+import { useDebounce } from "use-debounce";
+import axios from "axios";
 
-export default function Editor() {
+
+interface editorProps {
+  documentId: string,
+  initialContent: string | "";
+}
+
+export default function Editor({ documentId, initialContent }: editorProps) {
+
+  const [content, setContent] = useState<any>(null);
+  const [debouncedContent] = useDebounce(content, 10000);
+  const [isSaving, setIsSaving] = useState(false);
+
+  const lastSavedContentRef = useRef<string | null>(
+    initialContent ? JSON.stringify(initialContent) : null
+  );
+  const isFirstRenderRef = useRef(true);
+
+  const getValidEditorState = (data: any) => {
+    if (
+      !data ||
+      data === "" ||
+      !data.root ||
+      !data.root.children ||
+      data.root.children.length === 0
+    ) {
+      return null;
+    }
+
+    return JSON.stringify(data);
+  };
+
+  const initialConfiguration = {
+    namespace: "LiveDocs",
+    theme: editorTheme,
+    onError(error: Error) {
+      throw error;
+    },
+    editorState: getValidEditorState(initialContent),
+    nodes: [
+      HeadingNode, QuoteNode, ListItemNode, ListNode, LinkNode, AutoLinkNode,
+      CodeNode, CodeHighlightNode,
+      TableNode, TableCellNode, TableRowNode, MarkNode
+    ]
+  };
+
+  const handleEditorChange = (editorState: EditorState) => {
+    const json = editorState.toJSON();
+
+    setContent(json);
+  };
+  const saveDocument = async () => {
+
+    if (!content) return;
+
+    setIsSaving(true);
+
+    try {
+
+      const response = await axios.patch(`/api/documents/${documentId}`, {
+        content
+      });
+
+      lastSavedContentRef.current = JSON.stringify(content);
+
+    } catch (error) {
+
+      console.log(error);
+
+    } finally {
+
+      setIsSaving(false);
+
+    }
+
+  }
+
+
+  useEffect(() => {
+    if (isFirstRenderRef.current) {
+      isFirstRenderRef.current = false;
+      return;
+    }
+
+    if (!debouncedContent) return;
+
+    const newContentString = JSON.stringify(debouncedContent);
+
+    if (newContentString === lastSavedContentRef.current) {
+      return;
+    }
+
+    saveDocument();
+  }, [debouncedContent]);
+
+
   return (
-    <LexicalComposer initialConfig={initialConfig}>
-      <div className="flex flex-col h-screen w-full bg-background overflow-hidden">
+    <LexicalComposer initialConfig={initialConfiguration}>
+      <div className="flex flex-col h-full w-full bg-background overflow-hidden">
         <div className="sticky top-0 z-10 bg-background border-b border-border">
           <ToolbarPlugin />
         </div>
         <div className="flex-1 overflow-y-auto px-4 py-8 sm:px-8">
-          <div className="mx-auto max-w-200 min-h-264 bg-card text-card-foreground shadow-md rounded-lg border border-border p-10 relative">
+          <div className="mx-auto max-w-220 min-h-264 bg-card text-card-foreground shadow-md rounded-lg border border-border p-10 relative">
             <ListPlugin />
             <LinkPlugin />
             <ClickableLinkPlugin newTab={true} />
@@ -52,7 +139,7 @@ export default function Editor() {
               ErrorBoundary={({ children }) => <>{children}</>}
             />
             <HistoryPlugin />
-            <OnChangePlugin />
+            <OnChangePlugin onChange={handleEditorChange} />
             <AutoFocusPlugin />
             <TablePlugin />
             <MarkdownShortcutPlugin transformers={TRANSFORMERS} />

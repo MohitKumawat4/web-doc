@@ -22,7 +22,7 @@ const DocummentSchema: Schema<Document> = new Schema(
 
     owner: {
       type: Schema.ObjectId,
-      ref: "user",
+      ref: "User",
       required: true,
       index: true,
     },
@@ -31,7 +31,16 @@ const DocummentSchema: Schema<Document> = new Schema(
       type: Schema.Types.Mixed,
       default: {
         root: {
-          children: [],
+          children: [
+            {
+              children: [],
+              direction: null,
+              format: "",
+              indent: 0,
+              type: "paragraph",   // 👈 ek empty paragraph add kiya
+              version: 1,
+            },
+          ],
           direction: null,
           format: "",
           indent: 0,
@@ -45,7 +54,7 @@ const DocummentSchema: Schema<Document> = new Schema(
       {
         user: {
           type: Schema.ObjectId,
-          ref: "user",
+          ref: "User",
         },
 
         role: {

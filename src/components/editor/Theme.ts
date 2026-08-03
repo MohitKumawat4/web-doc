@@ -26,5 +26,7 @@ export const editorTheme = {
       listitem: "list-none",
     },
   },
-   link: "text-primary underline hover:text-primary/80 cursor-pointer",
+  link: "text-primary underline hover:text-primary/80 cursor-pointer",
+  mark: "bg-yellow-500/25 border-b-2 border-yellow-500/60 cursor-pointer",
+  markOverlap: "bg-orange-500/35 border-b-2 border-orange-500/70",
 };

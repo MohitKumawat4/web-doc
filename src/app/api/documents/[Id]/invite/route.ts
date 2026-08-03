@@ -125,8 +125,6 @@ export async function POST(
         role,
       });
     } catch (error: any) {
-      // Duplicate key error -> a pending invite already exists
-      // (enforced by the partial unique index in invite.model.ts)
       if (error?.code === 11000) {
         return Response.json(
           {

@@ -1,13 +1,11 @@
 import { ReactNode } from "react";
+import Navbar from "@/components/dashboard/Navbar";
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
-    <main className="min-h-screen bg-background">
-      {children}
-    </main>
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <main>{children}</main>
+    </div>
   );
 }

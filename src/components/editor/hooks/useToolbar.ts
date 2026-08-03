@@ -1,7 +1,7 @@
 "use client";
 
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
-import { $getSelection, $isRangeSelection } from "lexical";
+import { $getSelection, $isRangeSelection, $isRootNode } from "lexical";
 import { useEffect, useState } from "react";
 import { $isHeadingNode, $isQuoteNode } from "@lexical/rich-text";
 import { $isListNode, $isListItemNode } from "@lexical/list";
@@ -40,6 +40,11 @@ export function useToolbar() {
           setFontColor($getSelectionStyleValueForProperty(selection, "color", "#000000"));
 
           const node = selection.anchor.getNode();
+
+          if ($isRootNode(node)) {
+            setBlockType("Paragraph");
+            return;
+          }
           const topLevelElement = node.getTopLevelElementOrThrow();
           setAlign(topLevelElement.getFormatType() || "left");
           if ($isListNode(topLevelElement)) {

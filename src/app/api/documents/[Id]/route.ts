@@ -89,7 +89,7 @@ export async function GET(
 
 export async function PATCH(
   request: Request,
-  { params }: { params: Promise<{ id: string }> },
+  { params }: { params: Promise<{ Id: string }> },
 ): Promise<Response> {
   try {
     await dbconnect();
@@ -110,7 +110,7 @@ export async function PATCH(
       );
     }
 
-    const { id: documentId } = await params;
+    const { Id: documentId } = await params;
 
     const { title, content } = await request.json();
 
@@ -206,7 +206,7 @@ export async function PATCH(
 
 export async function DELETE(
   request: Request,
-  { params }: { params: Promise<{ id: string }> },
+  { params }: { params: Promise<{ Id: string }> },
 ): Promise<Response> {
   try {
     await dbconnect();
@@ -217,9 +217,9 @@ export async function DELETE(
 
     const user = session?.user;
 
-    const resolvedParams = await params;
+    const { Id: documentId } = await params;
 
-    const documentId = resolvedParams?.id;
+
 
     if (!session || !user) {
       return Response.json(

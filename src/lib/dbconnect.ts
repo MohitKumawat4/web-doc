@@ -1,19 +1,22 @@
 import mongoose from "mongoose";
+import "@/models/user.model";
+import "@/models/document.model";
+import "@/models/invite.model";
 
 
 type ConnectionObject = {
-     isConnected?:number
+    isConnected?: number
 }
-const connection : ConnectionObject = {}
+const connection: ConnectionObject = {}
 
 export async function dbconnect(): Promise<void> {
 
-    if(connection.isConnected){
+    if (connection.isConnected) {
 
         console.log("Database already Connected")
 
         return
-        
+
     }
 
     try {
@@ -24,8 +27,8 @@ export async function dbconnect(): Promise<void> {
 
         console.log("Data base connected successfully")
 
-    } 
-    catch (error : any) {
+    }
+    catch (error: any) {
 
         console.log("Data Base connection Failed")
 

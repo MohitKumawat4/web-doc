@@ -4,8 +4,13 @@ import React from "react";
 import { motion, Variants } from "framer-motion";
 import { ArrowRight, Code, Zap, Shield, Sparkles, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
 
 export default function HomeLandingPage() {
+  const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
+
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -28,24 +33,24 @@ export default function HomeLandingPage() {
         <motion.div
           animate={{ x: [0, 50, 0], y: [0, 30, 0], scale: [1, 1.1, 1] }}
           transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-          className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-indigo-600/20 blur-[120px]"
+          className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-600/20 blur-[120px]"
         />
         <motion.div
           animate={{ x: [0, -40, 0], y: [0, 50, 0], scale: [1, 1.2, 1] }}
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute top-[20%] -right-[10%] w-[40%] h-[60%] rounded-full bg-violet-600/20 blur-[120px]"
+          className="absolute top-[20%] right-[-10%] w-[40%] h-[60%] rounded-full bg-violet-600/20 blur-[120px]"
         />
         <motion.div
           animate={{ x: [0, 30, 0], y: [0, -30, 0], scale: [1, 1.1, 1] }}
           transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-          className="absolute -bottom-[20%] left-[20%] w-[60%] h-[50%] rounded-full bg-cyan-600/20 blur-[120px]"
+          className="absolute bottom-[-20%] left-[20%] w-[60%] h-[50%] rounded-full bg-cyan-600/20 blur-[120px]"
         />
       </div>
 
       {/* Header/Nav */}
       <header className="w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between z-10 relative">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <div className="w-10 h-10 rounded-xl bg-linear-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
             <span className="font-bold text-white text-lg">L</span>
           </div>
           <span className="font-bold text-xl tracking-tight text-white/90">LiveDocs</span>
@@ -55,14 +60,37 @@ export default function HomeLandingPage() {
           <Link href="#about" className="hover:text-white transition-colors">About</Link>
           <Link href="#pricing" className="hover:text-white transition-colors">Pricing</Link>
         </nav>
-        <div className="flex items-center gap-4">
-          <Link href="/sign-in" className="text-sm font-medium text-zinc-300 hover:text-white transition-colors hidden sm:block">
-            Log in
-          </Link>
-          <Link href="/sign-up" className="text-sm font-medium bg-white/[0.05] border border-white/[0.1] text-white px-5 py-2.5 rounded-full hover:bg-white/[0.1] transition-all shadow-sm">
-            Sign up
-          </Link>
-        </div>
+        {session ?
+          <div className="flex items-center gap-4">
+            <Link href="/dashboard" className="text-sm font-semibold bg-linear-to-r from-indigo-500 to-violet-600 text-white px-6 py-2.5 rounded-full hover:from-indigo-400 hover:to-violet-500 transition-all shadow-lg shadow-indigo-500/25 hidden sm:flex items-center justify-center">
+              Dashboard
+            </Link>
+            <button 
+              onClick={async () => {
+                await authClient.signOut({
+                  fetchOptions: {
+                    onSuccess: () => {
+                      router.push("/");
+                      router.refresh();
+                    },
+                  },
+                });
+              }} 
+              className="text-sm font-medium bg-white/5 border border-white/10 text-zinc-300 px-5 py-2.5 rounded-full hover:bg-white/10 hover:text-rose-400 hover:border-rose-500/30 transition-all shadow-sm hidden sm:block"
+            >
+              Sign out
+            </button>
+          </div> :
+          <div className="flex items-center gap-4">
+            <Link href="/sign-in" className="text-sm font-medium text-zinc-300 hover:text-white transition-colors hidden sm:block">
+              Log in
+            </Link>
+            <Link href="/sign-up" className="text-sm font-medium bg-white/5 border border-white/10 text-white px-5 py-2.5 rounded-full hover:bg-white/10 transition-all shadow-sm">
+              Sign up
+            </Link>
+          </div>
+
+        }
       </header>
 
       <main className="flex-1 flex flex-col items-center justify-center max-w-7xl mx-auto px-6 sm:px-12 pt-16 pb-24 w-full relative z-10">
@@ -82,11 +110,11 @@ export default function HomeLandingPage() {
           </motion.div>
 
           <motion.h1
-            className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1] text-transparent bg-clip-text bg-gradient-to-r from-white via-white/90 to-zinc-500"
+            className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1] text-transparent bg-clip-text bg-linear-to-r from-white via-white/90 to-zinc-500"
             variants={itemVariants}
           >
             Create, Collaborate, <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-400 to-cyan-400">
               Live Docs.
             </span>
           </motion.h1>
@@ -105,14 +133,14 @@ export default function HomeLandingPage() {
           >
             <Link
               href="/dashboard"
-              className="inline-flex items-center justify-center px-8 py-4 text-base rounded-full bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-semibold hover:from-indigo-400 hover:to-violet-500 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-indigo-500/25"
+              className="inline-flex items-center justify-center px-8 py-4 text-base rounded-full bg-linear-to-r from-indigo-500 to-violet-600 text-white font-semibold hover:from-indigo-400 hover:to-violet-500 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-indigo-500/25"
             >
               Get Started for Free
               <ArrowRight className="w-5 h-5 ml-2" />
             </Link>
             <Link
               href="#features"
-              className="inline-flex items-center justify-center px-8 py-4 text-base rounded-full bg-white/[0.03] text-white font-medium hover:bg-white/[0.08] transition-all border border-white/[0.08] backdrop-blur-md"
+              className="inline-flex items-center justify-center px-8 py-4 text-base rounded-full bg-white/3 text-white font-medium hover:bg-white/8 transition-all border border-white/8 backdrop-blur-md"
             >
               Explore Features
             </Link>
@@ -176,7 +204,7 @@ export default function HomeLandingPage() {
         </motion.section>
       </main>
 
-      <footer className="border-t border-white/[0.05] mt-24 relative z-10 bg-white/[0.01] backdrop-blur-lg">
+      <footer className="border-t border-white/5 mt-24 relative z-10 bg-white/1 backdrop-blur-lg">
         <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-zinc-500">
             © {new Date().getFullYear()} LiveDocs Inc. All rights reserved.
@@ -195,10 +223,10 @@ function FeatureCard({ icon, title, description, variants }: { icon: React.React
   return (
     <motion.div
       variants={variants}
-      className="p-8 rounded-3xl bg-white/[0.02] backdrop-blur-2xl border border-white/[0.05] shadow-xl shadow-black/20 hover:bg-white/[0.04] hover:border-indigo-500/30 transition-all duration-300 flex flex-col items-start text-left group relative overflow-hidden"
+      className="p-8 rounded-3xl bg-white/2 backdrop-blur-2xl border border-white/5 shadow-xl shadow-black/20 hover:bg-white/4 hover:border-indigo-500/30 transition-all duration-300 flex flex-col items-start text-left group relative overflow-hidden"
     >
-      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-white/[0.01] to-transparent pointer-events-none" />
-      <div className="p-4 bg-white/[0.03] border border-white/[0.05] rounded-2xl mb-6 group-hover:scale-110 group-hover:bg-indigo-500/10 transition-all duration-300 relative z-10">
+      <div className="absolute top-0 left-0 w-full h-full bg-linear-to-br from-white/1 to-transparent pointer-events-none" />
+      <div className="p-4 bg-white/3 border border-white/5 rounded-2xl mb-6 group-hover:scale-110 group-hover:bg-indigo-500/10 transition-all duration-300 relative z-10">
         {icon}
       </div>
       <h3 className="text-xl font-semibold mb-3 text-zinc-100 relative z-10">{title}</h3>

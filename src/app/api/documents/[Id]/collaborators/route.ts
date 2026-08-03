@@ -47,7 +47,7 @@ export async function GET(
       );
     }
 
-    if (document.owner.toString() !== user.id) {
+    if (document.owner._id.toString() !== user.id) {
       return Response.json(
         {
           success: false,
