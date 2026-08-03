@@ -3,12 +3,10 @@ import mongoose, { Schema, Types, Document as Dt } from "mongoose";
 export interface Document extends Dt {
   title: string;
   owner: Types.ObjectId;
-  content: Record<string, any>;
   collaborators: {
     user: Types.ObjectId;
     role: "viewer" | "editor";
   }[];
-
   isPublic: boolean;
 }
 
@@ -25,29 +23,6 @@ const DocummentSchema: Schema<Document> = new Schema(
       ref: "User",
       required: true,
       index: true,
-    },
-
-    content: {
-      type: Schema.Types.Mixed,
-      default: {
-        root: {
-          children: [
-            {
-              children: [],
-              direction: null,
-              format: "",
-              indent: 0,
-              type: "paragraph",   // 👈 ek empty paragraph add kiya
-              version: 1,
-            },
-          ],
-          direction: null,
-          format: "",
-          indent: 0,
-          type: "root",
-          version: 1,
-        },
-      },
     },
 
     collaborators: [
@@ -80,3 +55,4 @@ const DocumentModel =
   mongoose.model("Document", DocummentSchema);
 
 export default DocumentModel;
+

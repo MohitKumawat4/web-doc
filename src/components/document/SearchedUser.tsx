@@ -10,9 +10,10 @@ interface SearchedUserProps {
     };
     onInvite: (role: "viewer" | "editor") => void;
     isInviting?: boolean;
+    isAlreadyInvited?: boolean;
 }
 
-export default function SearchedUser({ user, onInvite, isInviting }: SearchedUserProps) {
+export default function SearchedUser({ user, onInvite, isInviting, isAlreadyInvited }: SearchedUserProps) {
     const [role, setRole] = useState<"viewer" | "editor">("viewer");
 
     return (
@@ -39,13 +40,12 @@ export default function SearchedUser({ user, onInvite, isInviting }: SearchedUse
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-                {/* 👇 role selector — yahin embedded hai, koi parent-lifted state nahi */}
                 <div className="relative">
                     <Shield className="h-3 w-3 absolute left-2 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" />
                     <select
                         value={role}
                         onChange={(e) => setRole(e.target.value as "viewer" | "editor")}
-                        disabled={isInviting}
+                        disabled={isInviting || isAlreadyInvited}
                         className="text-xs pl-6 pr-2 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 border border-zinc-700 capitalize focus:outline-none appearance-none cursor-pointer hover:bg-zinc-700/50 transition-colors disabled:opacity-50"
                     >
                         <option value="viewer">Viewer</option>
@@ -55,11 +55,11 @@ export default function SearchedUser({ user, onInvite, isInviting }: SearchedUse
 
                 <button
                     onClick={() => onInvite(role)}
-                    disabled={isInviting}
+                    disabled={isInviting || isAlreadyInvited}
                     className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-indigo-600/20 text-indigo-400 hover:bg-indigo-600 hover:text-white rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     <UserPlus className="h-3.5 w-3.5" />
-                    {isInviting ? 'Inviting...' : 'Invite'}
+                    {isAlreadyInvited ? 'Already Invited' : isInviting ? 'Inviting...' : 'Invite'}
                 </button>
             </div>
         </div>

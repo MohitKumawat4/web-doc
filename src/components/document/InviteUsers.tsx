@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { X, Users, Mail, Loader } from 'lucide-react';
 import axios from 'axios';
 import SearchedUser from './SearchedUser';
@@ -16,7 +16,29 @@ export default function InviteUsers({ documentId, isOpen, onClose }: InviteProps
     const [searchedUser, setSearchedUser] = useState<any>(null);
     const [isInviting, setIsInviting] = useState(false);
     const [searching, setSearching] = useState(false);
-    const [refreshKey, setRefreshKey] = useState(0);
+    const [collaborators, setCollaborators] = useState<any[]>([]);
+    const [loadingCollaborators, setLoadingCollaborators] = useState(true);
+
+    const fetchCollaborators = useCallback(async () => {
+        setLoadingCollaborators(true);
+        try {
+            const response = await axios.get(`/api/documents/${documentId}/collaborators`);
+            setCollaborators(response.data.collaborators);
+        } catch (error: any) {
+            toast.add({
+                type: "error",
+                description: error.response?.data?.message || "Failed to load collaborators",
+            });
+        } finally {
+            setLoadingCollaborators(false);
+        }
+    }, [documentId]);
+
+    useEffect(() => {
+        if (isOpen) {
+            fetchCollaborators();
+        }
+    }, [isOpen, fetchCollaborators]);
 
     const searchUser = async () => {
         setSearching(true);
@@ -46,7 +68,7 @@ export default function InviteUsers({ documentId, isOpen, onClose }: InviteProps
             toast.add({ type: "success", description: res.data.message });
             setSearchedUser(null);
             setEmail('');
-            setRefreshKey(prev => prev + 1);
+            fetchCollaborators();
         } catch (error: any) {
             toast.add({
                 type: "error",
@@ -57,7 +79,9 @@ export default function InviteUsers({ documentId, isOpen, onClose }: InviteProps
         }
     };
 
-    if (!isOpen) return null
+    if (!isOpen) return null;
+
+    const isAlreadyInvited = searchedUser ? collaborators.some(c => c.user._id === searchedUser._id) : false;
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
@@ -104,12 +128,18 @@ export default function InviteUsers({ documentId, isOpen, onClose }: InviteProps
                             user={searchedUser}
                             isInviting={isInviting}
                             onInvite={handleInvite}
+                            isAlreadyInvited={isAlreadyInvited}
                         />
                     )}
 
                     <div className="h-px bg-white/10 w-full" />
 
-                    <Collaborators documentId={documentId} key={refreshKey} />
+                    <Collaborators
+                        documentId={documentId}
+                        collaborators={collaborators}
+                        setCollaborators={setCollaborators}
+                        loading={loadingCollaborators}
+                    />
                 </div>
             </div>
         </div>

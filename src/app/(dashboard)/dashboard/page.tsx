@@ -8,7 +8,6 @@ import { toast } from '@/components/ui/toast';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
-import Navbar from '@/components/dashboard/Navbar';
 
 export interface DocumentData {
     _id: string;
@@ -125,7 +124,6 @@ export default function DashboardPage() {
         try {
             const response = await axios.delete(`/api/documents/${id}`);
 
-            // UI se bhi remove kar do
             setDocuments((prev) =>
                 prev.filter((doc) => doc._id !== id)
             );
@@ -185,13 +183,21 @@ export default function DashboardPage() {
                         </div>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-6">
-                        {isFeatchingDocument ? <div className="flex w-fit items-center gap-4">
-                            <Skeleton className="size-10 shrink-0 rounded-full" />
-                            <div className="grid gap-2">
-                                <Skeleton className="h-4 w-37.5" />
-                                <Skeleton className="h-4 w-25" />
-                            </div>
-                        </div> : documents.map((doc) => (
+                        {isFeatchingDocument ? (
+                            Array.from({ length: 6 }).map((_, i) => (
+                                <div key={i} className="flex flex-col rounded-[24px] border border-white/8 bg-zinc-950/40 p-5 overflow-hidden backdrop-blur-md">
+                                    <div className="flex items-start justify-between">
+                                        <div className="flex items-center gap-4 w-full">
+                                            <Skeleton className="h-12 w-12 shrink-0 rounded-2xl bg-zinc-800/50" />
+                                            <div className="flex flex-col gap-2.5 w-full">
+                                                <Skeleton className="h-4 w-3/4 bg-zinc-800/50" />
+                                                <Skeleton className="h-3 w-1/2 bg-zinc-800/50" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))
+                        ) : documents.map((doc) => (
                             <DocumentCard
                                 key={doc._id}
                                 id={doc._id}

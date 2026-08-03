@@ -9,7 +9,7 @@ import { authClient } from "@/lib/auth-client";
 
 export default function HomeLandingPage() {
   const router = useRouter();
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session } = authClient.useSession();
 
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -65,7 +65,7 @@ export default function HomeLandingPage() {
             <Link href="/dashboard" className="text-sm font-semibold bg-linear-to-r from-indigo-500 to-violet-600 text-white px-6 py-2.5 rounded-full hover:from-indigo-400 hover:to-violet-500 transition-all shadow-lg shadow-indigo-500/25 hidden sm:flex items-center justify-center">
               Dashboard
             </Link>
-            <button 
+            <button
               onClick={async () => {
                 await authClient.signOut({
                   fetchOptions: {
@@ -75,7 +75,7 @@ export default function HomeLandingPage() {
                     },
                   },
                 });
-              }} 
+              }}
               className="text-sm font-medium bg-white/5 border border-white/10 text-zinc-300 px-5 py-2.5 rounded-full hover:bg-white/10 hover:text-rose-400 hover:border-rose-500/30 transition-all shadow-sm hidden sm:block"
             >
               Sign out

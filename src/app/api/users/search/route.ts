@@ -4,9 +4,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 
 export async function GET(request: Request): Promise<Response> {
-
     try {
-
         await dbconnect();
 
         const session = await auth.api.getSession({
@@ -25,57 +23,42 @@ export async function GET(request: Request): Promise<Response> {
             );
         }
 
-        const { searchParams } = new URL(request.url)
+        const { searchParams } = new URL(request.url);
+        const query = searchParams.get("q");
 
-        const query = searchParams.get("q")
-
-        if (!query) {
-
-            return Response.json(
-                {
-                    success: false,
-                    messaage: "no query found"
-                },
-                {
-                    status: 400
-                }
-            )
+        // If no query or empty string, return all users (needed for @mention popup)
+        let users;
+        if (!query || query.trim() === "") {
+            users = await UserModel.find({}).select("_id name email image").lean();
+        } else {
+            users = await UserModel.find({
+                $or: [
+                    { email: { $regex: query, $options: "i" } },
+                    { name: { $regex: query, $options: "i" } },
+                ],
+            }).select("_id name email image").lean();
         }
 
-        const user = await UserModel.find({
-            email: { $regex: query, $options: "i" }
-        })
-
-
-        if (!user) {
-            return Response.json({
-                success: false,
-                message: "User not found"
+        return Response.json(
+            {
+                success: true,
+                message: "Users fetched",
+                user: users,
             },
-                {
-                    status: 404
-                }
-            )
-        }
-
-        return Response.json({
-            success: true,
-            message: "user fetched",
-            user
-        },
             {
-                status: 200
-            }
-        )
+                status: 200,
+            },
+        );
     } catch (error) {
-        return Response.json({
-            success: true,
-            message: "user fetched"
-        },
+        console.error("User search error:", error);
+        return Response.json(
             {
-                status: 200
-            }
-        )
+                success: false,
+                message: "Internal Server Error",
+            },
+            {
+                status: 500,
+            },
+        );
     }
-
 }

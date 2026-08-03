@@ -3,6 +3,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toast"
+import "@liveblocks/react-ui/styles.css";
+import "@liveblocks/react-lexical/styles.css";
 
 const inter = Inter({
   subsets: ['latin'],

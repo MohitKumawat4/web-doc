@@ -34,7 +34,6 @@ export async function GET(request: Request): Promise<Response> {
         { "collaborators.user": user?.id },
       ],
     })
-      .select("-content")
       .populate("owner", "name image")
       .populate("collaborators.user", "name image")   // ✅ lowercase "user"
       .sort({ updatedAt: -1 });

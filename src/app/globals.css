@@ -128,3 +128,58 @@
     @apply font-sans;
   }
 }
+
+/* Match Liveblocks theme to app's dark theme */
+.dark .lb-root,
+.lb-root.lb-dark {
+  --lb-background: var(--background);
+  --lb-foreground: var(--foreground);
+  --lb-foreground-moderate: var(--muted-foreground);
+  --lb-foreground-subtle: var(--muted);
+  --lb-foreground-tertiary: var(--muted-foreground);
+  --lb-border: var(--border);
+  --lb-accent: var(--indigo-500, #6366f1);
+  --lb-accent-foreground: #ffffff;
+  --lb-accent-subtle: oklch(from var(--primary) l c h / 0.1);
+  --lb-dynamic-background: var(--card);
+}
+
+/* Style the inline comment highlight and add a small icon */
+.lb-lexical-thread-mark {
+  background-color: oklch(from var(--primary) l c h / 0.2) !important;
+  border-bottom: 2px solid var(--primary) !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  position: relative;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.lb-lexical-thread-mark::after {
+  content: "💬";
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  font-size: 10px;
+  line-height: 1;
+  background: var(--card);
+  padding: 2px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  z-index: 10;
+  opacity: 0.8;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.lb-lexical-thread-mark:hover::after,
+.lb-lexical-thread-mark[data-state="active"]::after {
+  opacity: 1;
+  transform: scale(1.1);
+  border-color: var(--primary);
+}
+
+.lb-lexical-thread-mark[data-state="active"] {
+  background-color: oklch(from var(--primary) l c h / 0.4) !important;
+}

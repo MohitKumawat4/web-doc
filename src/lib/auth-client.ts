@@ -1,5 +1,5 @@
-import { createAuthClient } from "better-auth/react"; // agar React use kar rahe ho
+import { createAuthClient } from "better-auth/react";
 
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL, // apne app ka URL dalo
+  baseURL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL,
 });

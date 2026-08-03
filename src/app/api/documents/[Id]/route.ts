@@ -112,16 +112,12 @@ export async function PATCH(
 
     const { Id: documentId } = await params;
 
-    const { title, content } = await request.json();
+    const { title } = await request.json();
 
     const updates: Record<string, unknown> = {};
 
     if (title !== undefined) {
       updates.title = title;
-    }
-
-    if (content !== undefined) {
-      updates.content = content;
     }
 
     if (Object.keys(updates).length === 0) {

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import axios from 'axios';
 import { Shield, Trash2, Loader2 } from 'lucide-react';
 import { toast } from '@/components/ui/toast';
+import { useRouter } from 'next/navigation';
 
 interface Collaborator {
     user: {
@@ -17,33 +18,15 @@ interface Collaborator {
 
 interface CollaboratorsProps {
     documentId: string;
-    refreshKey?: number;   // parent se badalne pe refetch trigger hoga
+    collaborators: Collaborator[];
+    setCollaborators: React.Dispatch<React.SetStateAction<Collaborator[]>>;
+    loading: boolean;
 }
 
-export default function Collaborators({ documentId, refreshKey }: CollaboratorsProps) {
-    const [collaborators, setCollaborators] = useState<Collaborator[]>([]);
-    const [loading, setLoading] = useState(true);
+export default function Collaborators({ documentId, collaborators, setCollaborators, loading }: CollaboratorsProps) {
+    const router = useRouter();
     const [updatingId, setUpdatingId] = useState<string | null>(null);
     const [removingId, setRemovingId] = useState<string | null>(null);
-
-    const fetchCollaborators = async () => {
-        setLoading(true);
-        try {
-            const response = await axios.get(`/api/documents/${documentId}/collaborators`);
-            setCollaborators(response.data.collaborators);
-        } catch (error: any) {
-            toast.add({
-                type: "error",
-                description: error.response?.data?.message || "Failed to load collaborators",
-            });
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    useEffect(() => {
-        fetchCollaborators();
-    }, [documentId, refreshKey]);
 
     const handleRoleChange = async (userId: string, newRole: "viewer" | "editor") => {
         setUpdatingId(userId);
@@ -56,6 +39,9 @@ export default function Collaborators({ documentId, refreshKey }: CollaboratorsP
                 prev.map((c) => (c.user._id === userId ? { ...c, role: newRole } : c))
             );
             toast.add({ type: "success", description: "Role updated" });
+            
+            // Refresh the server component to instantly apply the new permissions to the editor
+            router.refresh();
         } catch (error: any) {
             toast.add({
                 type: "error",
@@ -74,6 +60,9 @@ export default function Collaborators({ documentId, refreshKey }: CollaboratorsP
             });
             setCollaborators((prev) => prev.filter((c) => c.user._id !== userId));
             toast.add({ type: "success", description: "Collaborator removed" });
+            
+            // Refresh to update permissions
+            router.refresh();
         } catch (error: any) {
             toast.add({
                 type: "error",

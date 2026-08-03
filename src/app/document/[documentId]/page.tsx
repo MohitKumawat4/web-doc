@@ -7,9 +7,10 @@ import Editor from "@/components/editor/Editor";
 import DocumentHeader from "@/components/document/DocumentHeader";
 import { authClient } from "@/lib/auth-client";
 import { Loader } from "lucide-react";
+import { Room } from "@/app/Room";
 
 interface Collaborator {
-    user: string | { _id: string };   // populate hua ho ya na ho, dono handle karo
+    user: string | { _id: string };
     role: "viewer" | "editor";
 }
 
@@ -25,15 +26,12 @@ export default function DocumentPage() {
     const { data: session } = authClient.useSession();
 
     const [document, setDocument] = useState<Document | null>(null);
-    const [initialContent, setInitialContent] = useState<string>("");
-    const [refetchTrigger, setRefetchTrigger] = useState(0);
 
     useEffect(() => {
         const getDocument = async () => {
             try {
                 const res = await axios.get(`/api/documents/${documentId}`);
                 setDocument(res.data.document);
-                setInitialContent(res.data.document.content);
             } catch (error) {
                 console.error(error);
             }
@@ -46,13 +44,11 @@ export default function DocumentPage() {
 
     if (!document || !session?.user) {
         return (
-            <div className="flex justify-center items-center animate-spin h-dvh overflow-hidden">
-                <Loader size={32} />
+            <div className="flex justify-center items-center h-dvh overflow-hidden">
+                <Loader size={32} className="animate-spin" />
             </div>
         );
     }
-
-    // owner id nikaalo — chahe populate hua ho (object) ya na hua ho (plain string)
     const ownerId =
         typeof document.owner === "string" ? document.owner : document.owner._id;
 
@@ -70,23 +66,23 @@ export default function DocumentPage() {
     const isReadOnly = userRole === "viewer";
 
     return (
-        <div className="flex flex-col h-dvh overflow-hidden bg-background">
-            <DocumentHeader
-                documentId={documentId}
-                initialTitle={document.title}
-                isOwner={isOwner}
-            />
+        <Room roomId={`document::${documentId}`}>
+            <div className="flex flex-col h-dvh overflow-hidden bg-background">
+                <DocumentHeader
+                    documentId={documentId}
+                    initialTitle={document.title}
+                    isOwner={isOwner}
+                />
 
-            <div className="flex flex-1 overflow-hidden relative">
-                <div className="flex-1 overflow-hidden relative">
-                    <Editor
-                        documentId={documentId}
-                        initialContent={initialContent}
-                        isReadOnly={isReadOnly}
-                        onThreadCreated={() => setRefetchTrigger((v) => v + 1)}
-                    />
+                <div className="flex flex-1 overflow-hidden relative">
+                    <div className="flex-1 overflow-hidden relative">
+                        <Editor
+                            documentId={documentId}
+                            isReadOnly={isReadOnly}
+                        />
+                    </div>
                 </div>
             </div>
-        </div>
+        </Room>
     );
 }

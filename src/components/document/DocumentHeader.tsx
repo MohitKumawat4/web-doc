@@ -15,12 +15,8 @@ export default function DocumentHeader({ documentId, initialTitle, isOwner }: { 
   const [title, setTitle] = useState(initialTitle);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-  const [isCommentsOpen, setIsCommentsOpen] = useState(false); ``
+  const [isCommentsOpen, setIsCommentsOpen] = useState(false);
   const [isInviteOpen, setIsInviteOpen] = useState(false);
-
-
-  const [comments, setComments] = useState<{ id: string, text: string, user: string }[]>([]);
-  const [newComment, setNewComment] = useState("");
 
   const handleSaveTitle = async () => {
     setIsEditing(false);
@@ -39,13 +35,6 @@ export default function DocumentHeader({ documentId, initialTitle, isOwner }: { 
     } finally {
       setIsSaving(false);
     }
-  };
-
-  const handleAddComment = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newComment.trim()) return;
-    setComments([...comments, { id: Date.now().toString(), text: newComment, user: session?.user?.name || "Anonymous" }]);
-    setNewComment("");
   };
 
   return (
@@ -104,9 +93,6 @@ export default function DocumentHeader({ documentId, initialTitle, isOwner }: { 
             className={`relative p-2 rounded-full transition-colors ${isCommentsOpen ? 'bg-white/10 text-white' : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-200'}`}
           >
             <MessageSquare className="h-5 w-5" />
-            {comments.length > 0 && (
-              <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-indigo-500 border border-[#050508]" />
-            )}
           </button>
 
           {session?.user && (
@@ -126,10 +112,6 @@ export default function DocumentHeader({ documentId, initialTitle, isOwner }: { 
       <CommentSidebar
         isOpen={isCommentsOpen}
         onClose={() => setIsCommentsOpen(false)}
-        comments={comments}
-        newComment={newComment}
-        setNewComment={setNewComment}
-        handleAddComment={handleAddComment}
       />
 
       <InviteUsers isOpen={isInviteOpen} onClose={() => setIsInviteOpen(false)} documentId={documentId} />
