@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     });
 
     if (!session || !session.user) {
-      return new Response("Unauthorized", { status: 401 });
+      return Response.json({ message: "Unauthorized", success: false }, { status: 401 });
     }
 
     const user = session.user;
@@ -51,19 +51,18 @@ export async function POST(request: Request) {
 
       await dbconnect();
       const document = await DocumentModel.findById(documentId).lean();
-
       if (document) {
         const ownerId = document.owner.toString();
         const isOwner = ownerId === user.id;
-        const isCollaborator = document.collaborators.some(
+        const collaborator = document.collaborators.find(
           (c: any) => c.user.toString() === user.id
         );
 
-        if (isOwner || isCollaborator) {
-
-          liveblocksSession.allow(room, ["*:write"]);
+        if (isOwner || collaborator?.role === "editor") {
+          liveblocksSession.allow(room, ["room:write"]);
+        } else if (collaborator?.role === "viewer") {
+          liveblocksSession.allow(room, ["room:read", "room:presence:write"]);
         } else {
-
           return new Response("Forbidden", { status: 403 });
         }
       } else {

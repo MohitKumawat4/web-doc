@@ -34,8 +34,7 @@ export async function dbconnect(): Promise<void> {
 
         console.log(error)
 
-        process.exit()
-
+        throw new Error("Failed to connect to database");
     }
 
 }
