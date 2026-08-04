@@ -82,7 +82,7 @@ export async function POST(
       },
     );
   } catch (error) {
-    console.log("Error while rejecting invite : ", error);
+
 
     return Response.json(
       {

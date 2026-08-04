@@ -73,7 +73,7 @@ export async function GET(
       },
     );
   } catch (error) {
-    console.log(error);
+
 
     return Response.json(
       {
@@ -263,7 +263,7 @@ export async function DELETE(
       },
     );
   } catch (error) {
-    console.log("Error while deleting document : ", error);
+
 
     return Response.json(
       {

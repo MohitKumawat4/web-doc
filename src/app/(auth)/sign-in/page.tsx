@@ -35,17 +35,17 @@ export default function SignIn() {
   const onSubmit = async (info: SignInSchema) => {
 
     setIsSubmitting(true)
-    console.log("Sunbmit")
+
     try {
       const { data, error } = await authClient.signIn.email({
         email: info.email,
         password: info.password,
       });
 
-      console.log(data)
+
 
       if (error) {
-        console.log(error.message);
+
         return;
       }
 

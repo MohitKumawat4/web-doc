@@ -13,7 +13,7 @@ export async function dbconnect(): Promise<void> {
 
     if (connection.isConnected) {
 
-        console.log("Database already Connected")
+
 
         return
 
@@ -25,14 +25,14 @@ export async function dbconnect(): Promise<void> {
 
         connection.isConnected = db.connections[0].readyState
 
-        console.log("Data base connected successfully")
+
 
     }
     catch (error: any) {
 
-        console.log("Data Base connection Failed")
 
-        console.log(error)
+
+
 
         throw new Error("Failed to connect to database");
     }

@@ -26,7 +26,7 @@ export async function GET(request: Request): Promise<Response> {
       );
     }
 
-    console.log("----------------------------------------------", user?.id)
+
 
     const documents = await DocumentModel.find({
       $or: [
@@ -63,7 +63,7 @@ export async function GET(request: Request): Promise<Response> {
       },
     );
   } catch (error) {
-    console.log(error);
+
 
     return Response.json(
       {

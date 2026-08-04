@@ -47,7 +47,7 @@ export async function POST(request: Request): Promise<Response> {
 
   } catch (error) {
 
-    console.log(error)
+
 
     return Response.json(
       {

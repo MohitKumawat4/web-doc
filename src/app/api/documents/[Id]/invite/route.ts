@@ -151,7 +151,7 @@ export async function POST(
       },
     );
   } catch (error) {
-    console.log("Error while sending invite : ", error);
+
 
     return Response.json(
       {

@@ -66,7 +66,7 @@ export async function GET(request: Request): Promise<Response> {
       },
     );
   } catch (error) {
-    console.log("Error while fetching invites : ", error);
+
 
     return Response.json(
       {
