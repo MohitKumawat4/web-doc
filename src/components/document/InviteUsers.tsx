@@ -17,6 +17,7 @@ export default function InviteUsers({ documentId, isOpen, onClose }: InviteProps
     const [isInviting, setIsInviting] = useState(false);
     const [searching, setSearching] = useState(false);
     const [collaborators, setCollaborators] = useState<any[]>([]);
+    const [pendingInvites, setPendingInvites] = useState<any[]>([]);
     const [loadingCollaborators, setLoadingCollaborators] = useState(true);
 
     const fetchCollaborators = useCallback(async () => {
@@ -24,6 +25,7 @@ export default function InviteUsers({ documentId, isOpen, onClose }: InviteProps
         try {
             const response = await axios.get(`/api/documents/${documentId}/collaborators`);
             setCollaborators(response.data.collaborators);
+            setPendingInvites(response.data.pendingInvites || []);
         } catch (error: any) {
             toast.add({
                 type: "error",
@@ -81,7 +83,10 @@ export default function InviteUsers({ documentId, isOpen, onClose }: InviteProps
 
     if (!isOpen) return null;
 
-    const isAlreadyInvited = searchedUser ? collaborators.some(c => c.user._id === searchedUser._id) : false;
+    const isAlreadyInvited = searchedUser 
+        ? collaborators.some(c => c.user._id === searchedUser._id) || 
+          pendingInvites.some(i => i.receiver === searchedUser._id)
+        : false;
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">

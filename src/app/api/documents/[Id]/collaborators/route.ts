@@ -1,9 +1,14 @@
 import { dbconnect } from "@/lib/dbconnect";
 import DocumentModel from "@/models/document.model";
+import InvitationModel from "@/models/invite.model";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { Liveblocks } from "@liveblocks/node";
 
-// ─── GET  →  Get Collaborators ────────────────────────────────────
+const liveblocks = new Liveblocks({
+  secret: process.env.LIVEBLOCKS_SECRET_KEY!,
+});
+
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ Id: string }> },
@@ -59,11 +64,14 @@ export async function GET(
       );
     }
 
+    const pendingInvites = await InvitationModel.find({ document: documentId, status: "pending" });
+
     return Response.json(
       {
         success: true,
         message: "Collaborators fetched",
         collaborators: document.collaborators,
+        pendingInvites,
       },
       {
         status: 200,
@@ -84,7 +92,7 @@ export async function GET(
   }
 }
 
-// ─── PATCH  →  Update Collaborator Role ───────────────────────────
+
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ Id: string }> },
@@ -129,7 +137,6 @@ export async function PATCH(
       );
     }
 
-    // only the owner can change roles
     if (document.owner.toString() !== session.user.id) {
       return Response.json(
         { success: false, message: "Only the owner can update collaborator roles" },
@@ -162,6 +169,11 @@ export async function PATCH(
     collaborator.role = role;
     await document.save();
 
+    await liveblocks.broadcastEvent(`document::${documentId}`, {
+      type: "PERMISSIONS_UPDATED",
+      userId,
+    });
+
     return Response.json(
       {
         success: true,
@@ -180,7 +192,6 @@ export async function PATCH(
   }
 }
 
-// ─── DELETE  →  Remove Collaborator ───────────────────────────────
 export async function DELETE(
   request: Request,
   { params }: { params: Promise<{ Id: string }> },

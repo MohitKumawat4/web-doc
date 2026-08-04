@@ -25,11 +25,10 @@ declare global {
     };
 
     // Custom events, for useBroadcastEvent, useEventListener
-    RoomEvent: {};
-      // Example has two events, using a union
-      // | { type: "PLAY" } 
-      // | { type: "REACTION"; emoji: "🔥" };
-
+    RoomEvent:
+    | { type: "PERMISSIONS_UPDATED"; userId: string }
+    | { type: "DOCUMENT_RENAMED"; newTitle: string }
+    | { type: "USER_REMOVED"; userId: string };
     // Custom metadata set on threads, for useThreads, useCreateThread, etc.
     ThreadMetadata: {
       // Example, attaching coordinates to a thread
@@ -46,4 +45,4 @@ declare global {
   }
 }
 
-export {};
+export { };

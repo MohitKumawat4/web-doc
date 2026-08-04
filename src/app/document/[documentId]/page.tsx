@@ -44,7 +44,8 @@ export default function DocumentPage() {
 
     if (!document || !session?.user) {
         return (
-            <Loader />
+            // <Loader />
+            null
         );
     }
     const ownerId =
@@ -62,7 +63,6 @@ export default function DocumentPage() {
         : currentCollaborator?.role ?? "viewer";
 
     const isReadOnly = userRole === "viewer";
-
     return (
         <Room roomId={`document::${documentId}`}>
             <div className="flex flex-col h-dvh overflow-hidden bg-background">
@@ -70,6 +70,7 @@ export default function DocumentPage() {
                     documentId={documentId}
                     initialTitle={document.title}
                     isOwner={isOwner}
+                    isReadOnly={isReadOnly}
                 />
 
                 <div className="flex flex-1 overflow-hidden relative">

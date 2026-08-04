@@ -10,7 +10,7 @@ import Logo from "../Logo";
 import CommentSidebar from "./CommentSidebar";
 import InviteUsers from "./InviteUsers";
 
-export default function DocumentHeader({ documentId, initialTitle, isOwner }: { documentId: string, initialTitle: string, isOwner: boolean }) {
+export default function DocumentHeader({ documentId, initialTitle, isOwner, isReadOnly }: { documentId: string, initialTitle: string, isOwner: boolean, isReadOnly: boolean }) {
   const { data: session } = authClient.useSession();
   const [title, setTitle] = useState(initialTitle);
   const [isEditing, setIsEditing] = useState(false);
@@ -37,6 +37,8 @@ export default function DocumentHeader({ documentId, initialTitle, isOwner }: { 
     }
   };
 
+  console.log(isReadOnly)
+
   return (
     <>
       <div className="flex items-center justify-between px-4 py-2 bg-[#050508] border-b border-white/10 shrink-0">
@@ -54,6 +56,7 @@ export default function DocumentHeader({ documentId, initialTitle, isOwner }: { 
               <input
                 autoFocus
                 value={title}
+                disabled={isReadOnly}
                 onChange={(e) => setTitle(e.target.value)}
                 onBlur={handleSaveTitle}
                 onKeyDown={(e) => {
@@ -68,8 +71,10 @@ export default function DocumentHeader({ documentId, initialTitle, isOwner }: { 
             </div>
           ) : (
             <div
-              onClick={() => setIsEditing(true)}
-              className="flex items-center gap-2 cursor-text hover:bg-white/5 px-2 py-0.5 rounded transition-colors group max-w-50 sm:max-w-100"
+              onClick={() => {
+                if (!isReadOnly) setIsEditing(true);
+              }}
+              className={`flex items-center gap-2 ${!isReadOnly ? 'cursor-text hover:bg-white/5' : 'cursor-default'} px-2 py-0.5 rounded transition-colors group max-w-50 sm:max-w-100`}
             >
               <span className="text-sm font-medium text-zinc-200 truncate">{title}</span>
               {isSaving && <Loader className="h-3 w-3 animate-spin text-zinc-500 shrink-0" />}

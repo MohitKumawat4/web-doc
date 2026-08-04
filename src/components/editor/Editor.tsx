@@ -20,6 +20,7 @@ import { TablePlugin } from "@lexical/react/LexicalTablePlugin";
 import { MarkdownShortcutPlugin } from "@lexical/react/LexicalMarkdownShortcutPlugin";
 import { TRANSFORMERS } from "@lexical/markdown";
 import { MarkNode } from "@lexical/mark";
+import { useRoom, useEventListener } from "@liveblocks/react/suspense";
 
 
 import {
@@ -28,6 +29,8 @@ import {
   FloatingToolbar,
 } from "@liveblocks/react-lexical";
 import { Threads } from "@/app/Threads";
+import { toast } from "../ui/toast";
+import { authClient } from "@/lib/auth-client";
 
 interface editorProps {
   documentId: string;
@@ -35,6 +38,9 @@ interface editorProps {
 }
 
 export default function Editor({ documentId, isReadOnly }: editorProps) {
+
+  const room = useRoom();
+
 
   const initialConfiguration = liveblocksConfig({
     namespace: "LiveDocs",
@@ -50,6 +56,14 @@ export default function Editor({ documentId, isReadOnly }: editorProps) {
     ]
   });
 
+  const { data: session } = authClient.useSession();
+
+  useEventListener(({ event }) => {
+    if (event.type === "PERMISSIONS_UPDATED" && event.userId === session?.user?.id) {
+      room.reconnect();
+      toast.add({ type: "success", description: "Your access level has been updated" });
+    }
+  });
 
   return (
     <LexicalComposer initialConfig={initialConfiguration}>
