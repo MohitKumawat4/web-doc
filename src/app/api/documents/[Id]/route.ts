@@ -1,7 +1,13 @@
 import { dbconnect } from "@/lib/dbconnect";
 import DocumentModel from "@/models/document.model";
+import InvitationModel from "@/models/invite.model";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { Liveblocks } from "@liveblocks/node";
+
+const liveblocks = new Liveblocks({
+  secret: process.env.LIVEBLOCKS_SECRET_KEY!,
+});
 
 export async function GET(
   request: Request,
@@ -252,6 +258,15 @@ export async function DELETE(
     }
 
     await DocumentModel.deleteOne({ _id: documentId });
+    await InvitationModel.deleteMany({ document: documentId });
+
+    try {
+      await liveblocks.deleteRoom(`document::${documentId}`);
+    } catch (liveblocksError) {
+      // agar room already exist nahi karta (kabhi collaborate hi nahi hua), ye fail ho sakta hai
+      // ise silently ignore karo — MongoDB delete already ho chuka hai, ye critical nahi hai
+      console.log("Liveblocks room delete failed (may not exist):", liveblocksError);
+    }
 
     return Response.json(
       {
