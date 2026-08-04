@@ -26,7 +26,7 @@ declare global {
 
     // Custom events, for useBroadcastEvent, useEventListener
     RoomEvent:
-    | { type: "PERMISSIONS_UPDATED"; userId: string }
+    | { type: "PERMISSIONS_UPDATED"; userId: string; newRole: "viewer" | "editor" }
     | { type: "DOCUMENT_RENAMED"; newTitle: string }
     | { type: "USER_REMOVED"; userId: string };
     // Custom metadata set on threads, for useThreads, useCreateThread, etc.

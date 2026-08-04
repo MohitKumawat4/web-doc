@@ -172,6 +172,7 @@ export async function PATCH(
     await liveblocks.broadcastEvent(`document::${documentId}`, {
       type: "PERMISSIONS_UPDATED",
       userId,
+      newRole: role,
     });
 
     return Response.json(

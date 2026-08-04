@@ -31,15 +31,22 @@ import {
 import { Threads } from "@/app/Threads";
 import { toast } from "../ui/toast";
 import { authClient } from "@/lib/auth-client";
+import { useEffect, useState } from "react";
+import EditablePlugin from "./plugins/EditablePlugin";
 
 interface editorProps {
   documentId: string;
-  isReadOnly: boolean;
+  initialIsReadOnly: boolean;
 }
 
-export default function Editor({ documentId, isReadOnly }: editorProps) {
+export default function Editor({ documentId, initialIsReadOnly }: editorProps) {
 
   const room = useRoom();
+  const [isReadOnly, setIsReadOnly] = useState(initialIsReadOnly);
+
+  useEffect(() => {
+    setIsReadOnly(initialIsReadOnly);
+  }, [initialIsReadOnly]);
 
 
   const initialConfiguration = liveblocksConfig({
@@ -87,6 +94,7 @@ export default function Editor({ documentId, isReadOnly }: editorProps) {
             <AutoFocusPlugin />
             <TablePlugin />
             <MarkdownShortcutPlugin transformers={TRANSFORMERS} />
+            <EditablePlugin isReadOnly={isReadOnly} />
           </div>
         </div>
 

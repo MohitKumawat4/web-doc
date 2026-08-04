@@ -77,7 +77,7 @@ export default function DocumentPage() {
                     <div className="flex-1 overflow-hidden relative">
                         <Editor
                             documentId={documentId}
-                            isReadOnly={isReadOnly}
+                            initialIsReadOnly={isReadOnly}
                         />
                     </div>
                 </div>
