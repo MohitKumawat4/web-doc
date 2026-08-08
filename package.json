@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
+    "@better-auth/infra": "^0.3.7",
     "@better-auth/mongo-adapter": "^1.6.25",
     "@hookform/resolvers": "^5.5.7",
     "@lexical/code": "^0.35.0",
